@@ -5,6 +5,7 @@
       "@pages/*": ["pages/*"],
       "@fixtures/*": ["fixtures/*"],
       "@utils/*": ["utils/*"],
+      "@core/*": ["core/*"],
       "@api/*": ["api/*"]
     }
   }
