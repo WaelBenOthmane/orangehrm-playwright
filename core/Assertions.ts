@@ -4,13 +4,25 @@ type TextMatcher = string | RegExp | (string | RegExp)[];
 
 export class Assertions {
   // ===== TEXT =====
-  static async toHaveText(locator: Locator, text: TextMatcher, message?: string) {
+  static async toHaveText(
+    locator: Locator,
+    text: TextMatcher,
+    message?: string,
+  ) {
     await expect(locator, message).toHaveText(text);
   }
-  static async toContainText(locator: Locator, text: TextMatcher, message?: string) {
+  static async toContainText(
+    locator: Locator,
+    text: TextMatcher,
+    message?: string,
+  ) {
     await expect(locator, message).toContainText(text);
   }
-  static async toHaveValue(locator: Locator, value: string | RegExp, message?: string) {
+  static async toHaveValue(
+    locator: Locator,
+    value: string | RegExp,
+    message?: string,
+  ) {
     await expect(locator, message).toHaveValue(value);
   }
   static async toBeEmpty(locator: Locator, message?: string) {
@@ -44,13 +56,27 @@ export class Assertions {
   static async toHaveCount(locator: Locator, count: number, message?: string) {
     await expect(locator, message).toHaveCount(count);
   }
-  static async toHaveAttribute(locator: Locator, name: string, value: string | RegExp, message?: string) {
+  static async toHaveAttribute(
+    locator: Locator,
+    name: string,
+    value: string | RegExp,
+    message?: string,
+  ) {
     await expect(locator, message).toHaveAttribute(name, value);
   }
-  static async toHaveClass(locator: Locator, className: TextMatcher, message?: string) {
+  static async toHaveClass(
+    locator: Locator,
+    className: TextMatcher,
+    message?: string,
+  ) {
     await expect(locator, message).toHaveClass(className);
   }
-  static async toHaveCSS(locator: Locator, property: string, value: string | RegExp, message?: string) {
+  static async toHaveCSS(
+    locator: Locator,
+    property: string,
+    value: string | RegExp,
+    message?: string,
+  ) {
     await expect(locator, message).toHaveCSS(property, value);
   }
 
@@ -58,7 +84,11 @@ export class Assertions {
   static async toHaveURL(page: Page, url: string | RegExp, message?: string) {
     await expect(page, message).toHaveURL(url);
   }
-  static async toHaveTitle(page: Page, title: string | RegExp, message?: string) {
+  static async toHaveTitle(
+    page: Page,
+    title: string | RegExp,
+    message?: string,
+  ) {
     await expect(page, message).toHaveTitle(title);
   }
 
@@ -66,7 +96,11 @@ export class Assertions {
   static toEqual<T>(actual: T, expected: T, message?: string) {
     expect(actual, message).toEqual(expected);
   }
-  static toContain(actual: string | unknown[], expected: unknown, message?: string) {
+  static toContain(
+    actual: string | unknown[],
+    expected: unknown,
+    message?: string,
+  ) {
     expect(actual, message).toContain(expected);
   }
   static toBeGreaterThan(actual: number, expected: number, message?: string) {
@@ -90,7 +124,11 @@ export class Assertions {
     toBeVisible: async (locator: Locator, message?: string) => {
       await expect(locator, message).not.toBeVisible();
     },
-    toHaveText: async (locator: Locator, text: string | RegExp, message?: string) => {
+    toHaveText: async (
+      locator: Locator,
+      text: string | RegExp,
+      message?: string,
+    ) => {
       await expect(locator, message).not.toHaveText(text);
     },
     toHaveCount: async (locator: Locator, count: number, message?: string) => {

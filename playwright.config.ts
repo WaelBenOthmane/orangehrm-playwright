@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { ENV } from '@core/env';
+import { ENV } from '@core/ENV';
 
 /**
  * Read environment variables from file.
@@ -13,7 +13,6 @@ dotenv.config({ path: path.resolve(__dirname, '.env') });
  * See https://playwright.dev/docs/test-configuration.
  */
 
-
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
@@ -25,10 +24,12 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [
-    ['list'],
-    ['html', { open: 'never' }]
-  ],
+  reporter: [['list'], ['html', { open: 'never' }]],
+
+  expect: {
+    timeout: 10000, // 10s for the assertions (ex: toBeVisible, toHaveText)
+  },
+
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -36,7 +37,9 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    screenshot: 'only-on-failure'
+    screenshot: 'only-on-failure',
+
+    actionTimeout: 15000, // 15s for the clics, fill, etc.
   },
 
   /* Configure projects for major browsers */
@@ -45,8 +48,5 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
-
   ],
-
-
 });
