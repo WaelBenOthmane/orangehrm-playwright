@@ -5,7 +5,7 @@ import { Page, Locator, test } from '@playwright/test';
  */
 
 export abstract class BasePage {
-  constructor(protected readonly page: Page) { }
+  constructor(protected readonly page: Page) {}
 
   // ================= NAVIGATION =================
 
@@ -21,7 +21,9 @@ export abstract class BasePage {
     });
   }
 
-  protected async waitForLoadState(state: 'load' | 'domcontentloaded' = 'load') {
+  protected async waitForLoadState(
+    state: 'load' | 'domcontentloaded' = 'load',
+  ) {
     await this.page.waitForLoadState(state);
   }
 
@@ -35,7 +37,10 @@ export abstract class BasePage {
 
   // ================= ACTIONS SOURIS =================
 
-  protected async click(locator: Locator, options?: Parameters<Locator['click']>[0]) {
+  protected async click(
+    locator: Locator,
+    options?: Parameters<Locator['click']>[0],
+  ) {
     await test.step(`Click on ${locator}`, async () => {
       await locator.click(options);
     });
@@ -61,18 +66,22 @@ export abstract class BasePage {
 
   // ================= CLAVIER / SAISIE =================
 
-  protected async fill(locator: Locator, value: string, options: { sensitive?: boolean } = {}) {
+  protected async fill(
+    locator: Locator,
+    value: string,
+    options: { sensitive?: boolean } = {},
+  ) {
     const shown = options.sensitive ? '****' : value;
     await test.step(`Fill "${shown}"`, async () => {
       await locator.fill(value);
     });
   }
 
-  /** 
-* Simulates real keyboard typing character by character (useful for 
-* trigger onKeyUp/onInput events that a simple `.fill()` ignores, 
-* ex: search fields with autocompletion). 
-*/
+  /**
+   * Simulates real keyboard typing character by character (useful for
+   * trigger onKeyUp/onInput events that a simple `.fill()` ignores,
+   * ex: search fields with autocompletion).
+   */
 
   protected async type(
     locator: Locator,
@@ -134,7 +143,10 @@ export abstract class BasePage {
     return (await locator.allTextContents()).map((t) => t.trim());
   }
 
-  protected getAttribute(locator: Locator, name: string): Promise<string | null> {
+  protected getAttribute(
+    locator: Locator,
+    name: string,
+  ): Promise<string | null> {
     return locator.getAttribute(name);
   }
 
@@ -173,5 +185,4 @@ export abstract class BasePage {
   protected async scrollIntoView(locator: Locator) {
     await locator.scrollIntoViewIfNeeded();
   }
-
 }

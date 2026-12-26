@@ -6,6 +6,7 @@
       "@fixtures/*": ["fixtures/*"],
       "@utils/*": ["utils/*"],
       "@core/*": ["core/*"],
+      "@data/*": ["data/*"],
       "@api/*": ["api/*"]
     }
   }
