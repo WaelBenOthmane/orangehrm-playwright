@@ -19,7 +19,7 @@ test.describe('Login feature tests', () => {
     await loginPage.login(ENV.getEnv('USER_NAME'), ENV.getEnv('USER_PASSWORD'));
     await Assertions.toHaveURL(
       page,
-      'DashboardPage.PATH',
+      DashboardPage.PATH,
       'User should land on the dashboard',
     );
     await Assertions.toBeVisible(
