@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test } from '@fixtures/test.fixture';
 import { LoginPage } from '@pages/LoginPage';
 import { ENV } from '@core/ENV';
 import { Assertions } from '@core/Assertions';
@@ -6,16 +6,17 @@ import { DashboardPage } from '@pages/DashboardPage';
 import { invalidLoginData } from '@data/loginData';
 
 test.describe('Login feature tests', () => {
-  let loginPage: LoginPage;
+  test.use({ storageState: { cookies: [], origins: [] } });
 
-  test.beforeEach(async ({ page }) => {
-    loginPage = new LoginPage(page);
+  test.beforeEach(async ({ loginPage }) => {
     await loginPage.open();
   });
 
-  test('TC01 - should log with valid credentials', async ({ page }) => {
-    const dashboardPage = new DashboardPage(page);
-
+  test('TC01 - should log in with valid credentials', async ({
+    page,
+    loginPage,
+    dashboardPage,
+  }) => {
     await loginPage.login(ENV.getEnv('USER_NAME'), ENV.getEnv('USER_PASSWORD'));
     await Assertions.toHaveURL(
       page,
@@ -29,7 +30,7 @@ test.describe('Login feature tests', () => {
   });
 
   for (const data of invalidLoginData) {
-    test(`${data.id} - ${data.caseName}`, async ({ page }) => {
+    test(`${data.id} - ${data.caseName}`, async ({ page, loginPage }) => {
       await loginPage.login(data.username, data.password);
       await Assertions.toHaveText(
         loginPage.getErrorAlert(),
@@ -40,7 +41,9 @@ test.describe('Login feature tests', () => {
     });
   }
 
-  test('TC04 - should require both fields when empty', async ({ page }) => {
+  test('TC04 - should require both fields when empty', async ({
+    loginPage,
+  }) => {
     await loginPage.login('', '');
     await Assertions.toHaveText(
       loginPage.getRequiredMessages(),
@@ -49,7 +52,9 @@ test.describe('Login feature tests', () => {
     );
   });
 
-  test('TC05 - should require the password when empty', async ({ page }) => {
+  test('TC05 - should require the password when empty', async ({
+    loginPage,
+  }) => {
     await loginPage.login(ENV.getEnv('USER_NAME'), '');
     await Assertions.toHaveText(
       loginPage.getRequiredMessages(),

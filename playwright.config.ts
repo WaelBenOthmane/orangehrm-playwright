@@ -7,6 +7,7 @@ import { ENV } from '@core/ENV';
  */
 import dotenv from 'dotenv';
 import path from 'path';
+import { AUTH_FILE } from '@core/constants';
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 /**
@@ -45,8 +46,17 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+    },
+
+    {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: AUTH_FILE,
+      },
+      dependencies: ['setup'],
     },
   ],
 });
