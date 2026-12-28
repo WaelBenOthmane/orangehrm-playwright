@@ -13,6 +13,9 @@ export class DashboardPage extends BasePage {
       .describe('Dashboard heading');
   }
 
+  async open() {
+    await this.goto(DashboardPage.PATH);
+  }
   getHeading(): Locator {
     return this.headingText;
   }
